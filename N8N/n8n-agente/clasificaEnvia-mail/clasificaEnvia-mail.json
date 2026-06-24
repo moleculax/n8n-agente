@@ -1,0 +1,838 @@
+{
+  "name": "clasificaEnvia-mail",
+  "nodes": [
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -1408,
+        144
+      ],
+      "id": "c80111e6-1a47-4075-8de1-5d51bb12d02d",
+      "name": "Wait",
+      "webhookId": "a86c3419-2432-410b-b5f7-4af9fca24fc5"
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -1408,
+        288
+      ],
+      "id": "e22f6451-6288-4ee8-a01d-e39366c59e90",
+      "name": "Wait1",
+      "webhookId": "a86c3419-2432-410b-b5f7-4af9fca24fc5"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -1408,
+        432
+      ],
+      "id": "65de3490-0e53-45ae-afb1-e917877abd2e",
+      "name": "Wait2",
+      "webhookId": "5c7ce938-aeab-4696-8de3-b2d2d9ba627f"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -1408,
+        592
+      ],
+      "id": "ab683c98-2ab5-4abe-ba4d-874ed3bbb7c2",
+      "name": "Wait3",
+      "webhookId": "5c7ce938-aeab-4696-8de3-b2d2d9ba627f"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.email }}",
+        "subject": "=Info",
+        "message": "<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>MenuAdmin - Digitaliza tu restaurante</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;\n            background-color: #f0f2f5;\n            line-height: 1.6;\n            color: #1a2a3a;\n        }\n\n        .email-wrapper {\n            max-width: 600px;\n            margin: 20px auto;\n            background-color: #ffffff;\n            border-radius: 20px;\n            overflow: hidden;\n            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);\n        }\n\n        .email-header {\n            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);\n            padding: 40px 24px;\n            text-align: center;\n        }\n\n        .logo {\n            font-size: 36px;\n            font-weight: 800;\n            color: #ffffff;\n            margin-bottom: 8px;\n            letter-spacing: -1px;\n        }\n\n        .logo span {\n            font-weight: 400;\n            opacity: 0.9;\n        }\n\n        .email-header h1 {\n            color: #ffffff;\n            font-size: 24px;\n            font-weight: 600;\n            margin-top: 16px;\n        }\n\n        .email-header p {\n            color: rgba(255, 255, 255, 0.9);\n            font-size: 16px;\n            margin-top: 8px;\n        }\n\n        .email-body {\n            padding: 40px 32px;\n        }\n\n        .greeting {\n            font-size: 18px;\n            font-weight: 600;\n            color: #1e293b;\n            margin-bottom: 16px;\n        }\n\n        .offer-box {\n            background-color: #ffffff;\n            border: 2px solid #e2e8f0;\n            border-radius: 16px;\n            padding: 32px 24px;\n            margin: 24px 0;\n            text-align: center;\n        }\n\n        .offer-box h2 {\n            font-size: 28px;\n            color: #1e293b;\n            margin-bottom: 8px;\n        }\n\n        .price {\n            font-size: 42px;\n            font-weight: 800;\n            color: #667eea;\n            margin: 16px 0;\n        }\n\n        .small {\n            font-size: 14px;\n            color: #64748b;\n        }\n\n        .features-grid {\n            display: flex;\n            flex-wrap: wrap;\n            gap: 16px;\n            margin: 24px 0;\n        }\n\n        .feature-card {\n            flex: 1;\n            min-width: 150px;\n            background-color: #f8fafc;\n            padding: 16px;\n            border-radius: 12px;\n            text-align: center;\n        }\n\n        .feature-icon {\n            font-size: 32px;\n            margin-bottom: 8px;\n        }\n\n        .feature-card h3 {\n            font-size: 14px;\n            font-weight: 600;\n            color: #1e293b;\n            margin-bottom: 4px;\n        }\n\n        .feature-card p {\n            font-size: 12px;\n            color: #64748b;\n        }\n\n        .benefits-list {\n            margin: 24px 0;\n        }\n\n        .benefit-item {\n            display: flex;\n            align-items: center;\n            margin-bottom: 16px;\n            padding: 12px;\n            background-color: #f8fafc;\n            border-radius: 12px;\n        }\n\n        .benefit-check {\n            width: 32px;\n            height: 32px;\n            background: linear-gradient(135deg, #667eea, #764ba2);\n            border-radius: 50%;\n            display: flex;\n            align-items: center;\n            justify-content: center;\n            margin-right: 16px;\n            color: white;\n            font-weight: bold;\n        }\n\n        .benefit-text h4 {\n            font-size: 16px;\n            font-weight: 600;\n            color: #1e293b;\n        }\n\n        .benefit-text p {\n            font-size: 14px;\n            color: #64748b;\n        }\n\n        .cta-button {\n            text-align: center;\n            margin: 32px 0;\n        }\n\n        .button {\n            display: inline-block;\n            background: linear-gradient(135deg, #667eea, #764ba2);\n            color: #ffffff !important;\n            text-decoration: none;\n            padding: 16px 40px;\n            border-radius: 50px;\n            font-weight: 700;\n            font-size: 16px;\n            transition: transform 0.2s, box-shadow 0.2s;\n            box-shadow: 0 6px 14px rgba(102, 126, 234, 0.3);\n        }\n\n        .button:hover {\n            transform: translateY(-2px);\n            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);\n        }\n\n        .divider {\n            height: 1px;\n            background: linear-gradient(90deg, transparent, #e2e8f0, transparent);\n            margin: 24px 0;\n        }\n\n        .email-footer {\n            background-color: #f8fafc;\n            padding: 24px 32px;\n            text-align: center;\n            border-top: 1px solid #e2e8f0;\n        }\n\n        .social-links {\n            margin-bottom: 16px;\n        }\n\n        .social-link {\n            display: inline-block;\n            margin: 0 8px;\n            color: #94a3b8;\n            text-decoration: none;\n            font-size: 12px;\n        }\n\n        .social-link:hover {\n            color: #667eea;\n        }\n\n        .copyright {\n            font-size: 12px;\n            color: #94a3b8;\n            margin-top: 16px;\n        }\n\n        .copyright a {\n            color: #94a3b8;\n            text-decoration: none;\n        }\n\n        @media (max-width: 600px) {\n            .email-wrapper {\n                margin: 0;\n                border-radius: 0;\n            }\n            .email-body {\n                padding: 24px 20px;\n            }\n            .email-header {\n                padding: 32px 20px;\n            }\n            .features-grid {\n                flex-direction: column;\n            }\n            .feature-card {\n                width: 100%;\n            }\n            .button {\n                display: block;\n                text-align: center;\n            }\n        }\n    </style>\n</head>\n<body>\n    <div class=\"email-wrapper\">\n        <div class=\"email-header\">\n            <div class=\"logo\">Menu<span>Admin</span></div>\n            <h1>Digitaliza tu restaurante</h1>\n            <p>La solución completa para la gestión moderna de tu negocio</p>\n        </div>\n\n        <div class=\"email-body\">\n            <p class=\"greeting\">Hola,</p>\n            \n            <p>¿Quieres llevar tu restaurante al siguiente nivel? <strong>MenuAdmin</strong> es la plataforma todo-en-uno que necesitas para digitalizar y optimizar cada aspecto de tu negocio.</p>\n\n            <div class=\"offer-box\">\n                <h2>🎁 Oferta Especial</h2>\n                <div class=\"price\">30 días gratis</div>\n                <p class=\"small\">Sin compromiso | Cancela cuando quieras</p>\n            </div>\n\n            <div class=\"features-grid\">\n                <div class=\"feature-card\">\n                    <div class=\"feature-icon\">📱</div>\n                    <h3>Menú Digital QR</h3>\n                    <p>Catálogos interactivos sin impresión</p>\n                </div>\n                <div class=\"feature-card\">\n                    <div class=\"feature-icon\">🌐</div>\n                    <h3>Ecosistema Web</h3>\n                    <p>Menú integrado en tu sitio web</p>\n                </div>\n                <div class=\"feature-card\">\n                    <div class=\"feature-icon\">📊</div>\n                    <h3>Panel de Control</h3>\n                    <p>Gestión integral SaaS</p>\n                </div>\n                <div class=\"feature-card\">\n                    <div class=\"feature-icon\">💰</div>\n                    <h3>Gestión de Ventas</h3>\n                    <p>Monitoreo en tiempo real</p>\n                </div>\n            </div>\n\n            <h3 style=\"margin: 24px 0 16px 0;\">✨ Beneficios clave</h3>\n\n            <div class=\"benefits-list\">\n                <div class=\"benefit-item\">\n                    <div class=\"benefit-check\">✓</div>\n                    <div class=\"benefit-text\">\n                        <h4>Menú siempre actualizado</h4>\n                        <p>Olvida las impresiones costosas. Cambia tus platos al instante</p>\n                    </div>\n                </div>\n                <div class=\"benefit-item\">\n                    <div class=\"benefit-check\">✓</div>\n                    <div class=\"benefit-text\">\n                        <h4>Clientes más autónomos</h4>\n                        <p>Piden desde su móvil, agilizando el servicio y aumentando ventas</p>\n                    </div>\n                </div>\n                <div class=\"benefit-item\">\n                    <div class=\"benefit-check\">✓</div>\n                    <div class=\"benefit-text\">\n                        <h4>Presencia online profesional</h4>\n                        <p>Mejora tu posicionamiento y genera confianza con web propia</p>\n                    </div>\n                </div>\n                <div class=\"benefit-item\">\n                    <div class=\"benefit-check\">✓</div>\n                    <div class=\"benefit-text\">\n                        <h4>Estadísticas detalladas</h4>\n                        <p>Ventas generales y por vendedor para tomar mejores decisiones</p>\n                    </div>\n                </div>\n            </div>\n\n            <div class=\"cta-button\">\n                <a href=\"https://menuadmin.com/tarifas\" class=\"button\">Comenzar prueba gratis</a>\n            </div>\n\n            <div class=\"divider\"></div>\n\n            <p style=\"font-size: 14px; color: #64748b; text-align: center;\">\n                Planes desde <strong>$XX/mes</strong> después del período de prueba.<br>\n                Soporte 24/7 incluido en todos los planes.\n            </p>\n        </div>\n\n        <div class=\"email-footer\">\n            <div class=\"social-links\">\n                <a href=\"#\" class=\"social-link\">Facebook</a>\n                <a href=\"#\" class=\"social-link\">Instagram</a>\n                <a href=\"#\" class=\"social-link\">LinkedIn</a>\n                <a href=\"#\" class=\"social-link\">Twitter</a>\n            </div>\n            <div class=\"copyright\">\n                © 2025 MenuAdmin - Todos los derechos reservados.<br>\n                <a href=\"https://menuadmin.com/terminos\">Términos de Uso</a> | \n                <a href=\"https://menuadmin.com/privacidad\">Política de Privacidad</a><br>\n                Si no deseas recibir más correos, <a href=\"#\">cancela tu suscripción aquí</a>.\n            </div>\n        </div>\n    </div>\n</body>\n</html>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -2128,
+        320
+      ],
+      "id": "1ad5b0be-b045-44d2-b3c7-0dc69518f6a4",
+      "name": "Send a message",
+      "webhookId": "45bcafe4-3bc9-4fed-b7b3-9b1da52c9839",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "g5GNMnve1YxenwAa",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Select rows from a table2').item.json.email }}",
+                    "rightValue": "gmail.com",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "id": "ed37a6ff-008a-4397-8e51-79aacd04f4e0"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "gmail.com"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "914b280a-90be-41af-b702-4d92da0bdeca",
+                    "leftValue": "={{ $('Select rows from a table2').item.json.email }}",
+                    "rightValue": "outlook.com",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Outlook"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "21a90523-60a9-4d4f-adcb-a7c9772bda85",
+                    "leftValue": "={{ $('Select rows from a table2').item.json.email }}",
+                    "rightValue": "hotmail.com",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Hotmail"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "e52976ce-46d2-494c-b595-f33653fdcdb9",
+                    "leftValue": "={{ $json.email }}",
+                    "rightValue": "gmail.com,outlook.com,hotmail.com",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notContains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Profesionales"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "none",
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -1856,
+        400
+      ],
+      "id": "bad5da49-a222-43e3-b9ea-f8cbed5167a2",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "operation": "select",
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "contactos",
+          "mode": "list",
+          "cachedResultName": "contactos"
+        },
+        "where": {
+          "values": [
+            {
+              "column": "enviado",
+              "condition": "LIKE",
+              "value": "N"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        -2304,
+        320
+      ],
+      "id": "afef3510-1df8-46d7-b45e-b151d4bf118a",
+      "name": "Select rows from a table2",
+      "credentials": {
+        "postgres": {
+          "id": "IVtenld1fJizAH2K",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE contactos SET enviado = 'E' WHERE enviado IN('N');",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        -1856,
+        128
+      ],
+      "id": "6c605ff4-e340-4ee8-be61-93d8a1de1c1c",
+      "name": "Execute a SQL query",
+      "credentials": {
+        "postgres": {
+          "id": "IVtenld1fJizAH2K",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 30
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -2528,
+        320
+      ],
+      "id": "80b331e3-7d0d-4385-9784-a5382b5828e7",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "13jZ407ekiVXmG3_E29UkwfczZGGn-noyZ-VgRFTnKk4",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 226352853,
+          "mode": "list",
+          "cachedResultName": "Outlook",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13jZ407ekiVXmG3_E29UkwfczZGGn-noyZ-VgRFTnKk4/edit#gid=226352853"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ENVIADO": "E",
+            "Nombre": "={{ $('Select rows from a table2').item.json.nombre }}",
+            "Email": "={{ $('Select rows from a table2').item.json.email }}",
+            "Asunto": "={{ $('Select rows from a table2').item.json.asunto }}",
+            "Comentarios": "={{ $('Select rows from a table2').item.json.mensaje }}",
+            "Fecha ": "={{ $('Select rows from a table2').item.json.creado_en }}"
+          },
+          "matchingColumns": [
+            "Email"
+          ],
+          "schema": [
+            {
+              "id": "Nombre",
+              "displayName": "Nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Asunto",
+              "displayName": "Asunto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Comentarios",
+              "displayName": "Comentarios",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Fecha ",
+              "displayName": "Fecha ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ENVIADO",
+              "displayName": "ENVIADO",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1200,
+        288
+      ],
+      "id": "e064ec05-3a80-4f42-b032-aeaa2d8388cb",
+      "name": "OUTLOOK",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "HUPoOZ3fAe2Vm8Rj",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "13jZ407ekiVXmG3_E29UkwfczZGGn-noyZ-VgRFTnKk4",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 172465678,
+          "mode": "list",
+          "cachedResultName": "hotmail",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13jZ407ekiVXmG3_E29UkwfczZGGn-noyZ-VgRFTnKk4/edit#gid=172465678"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ENVIADO": "E",
+            "Nombre": "={{ $('Select rows from a table2').item.json.nombre }}",
+            "Email": "={{ $('Select rows from a table2').item.json.email }}",
+            "Asunto": "={{ $('Select rows from a table2').item.json.asunto }}",
+            "Comentarios": "={{ $('Select rows from a table2').item.json.mensaje }}",
+            "Fecha ": "={{ $('Select rows from a table2').item.json.creado_en }}"
+          },
+          "matchingColumns": [
+            "Email"
+          ],
+          "schema": [
+            {
+              "id": "Nombre",
+              "displayName": "Nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Asunto",
+              "displayName": "Asunto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Comentarios",
+              "displayName": "Comentarios",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Fecha ",
+              "displayName": "Fecha ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ENVIADO",
+              "displayName": "ENVIADO",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1200,
+        432
+      ],
+      "id": "e318ba15-ba94-444e-bebe-84107096a520",
+      "name": "HOTMAIL",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "HUPoOZ3fAe2Vm8Rj",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "13jZ407ekiVXmG3_E29UkwfczZGGn-noyZ-VgRFTnKk4",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1283609896,
+          "mode": "list",
+          "cachedResultName": "profesionales",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13jZ407ekiVXmG3_E29UkwfczZGGn-noyZ-VgRFTnKk4/edit#gid=1283609896"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Nombre": "={{ $('Select rows from a table2').item.json.nombre }}",
+            "Email": "={{ $('Select rows from a table2').item.json.email }}",
+            "Asunto": "={{ $('Select rows from a table2').item.json.asunto }}",
+            "Comentarios": "={{ $('Select rows from a table2').item.json.mensaje }}",
+            "Fecha ": "={{ $('Select rows from a table2').item.json.creado_en }}",
+            "ENVIADO": "E"
+          },
+          "matchingColumns": [
+            "Email"
+          ],
+          "schema": [
+            {
+              "id": "Nombre",
+              "displayName": "Nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Asunto",
+              "displayName": "Asunto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Comentarios",
+              "displayName": "Comentarios",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Fecha ",
+              "displayName": "Fecha ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ENVIADO",
+              "displayName": "ENVIADO",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1200,
+        592
+      ],
+      "id": "c86cb6f7-5256-4116-85a1-2675453da79b",
+      "name": "PROFESIONALES",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "HUPoOZ3fAe2Vm8Rj",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "13jZ407ekiVXmG3_E29UkwfczZGGn-noyZ-VgRFTnKk4",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 4173858,
+          "mode": "list",
+          "cachedResultName": "Gmail",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13jZ407ekiVXmG3_E29UkwfczZGGn-noyZ-VgRFTnKk4/edit#gid=4173858"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Nombre": "={{ $('Select rows from a table2').item.json.nombre }}",
+            "Email": "={{ $('Select rows from a table2').item.json.email }}",
+            "Asunto": "={{ $('Select rows from a table2').item.json.asunto }}",
+            "Comentarios": "={{ $('Select rows from a table2').item.json.mensaje }}",
+            "Fecha ": "={{ $('Select rows from a table2').item.json.creado_en }}",
+            "ENVIADO": "=E"
+          },
+          "matchingColumns": [
+            "Email"
+          ],
+          "schema": [
+            {
+              "id": "Nombre",
+              "displayName": "Nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Asunto",
+              "displayName": "Asunto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Comentarios",
+              "displayName": "Comentarios",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Fecha ",
+              "displayName": "Fecha ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ENVIADO",
+              "displayName": "ENVIADO",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1200,
+        144
+      ],
+      "id": "f6fb9ee2-e818-48fd-a313-19a37cb0b01c",
+      "name": "GMAIL",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "HUPoOZ3fAe2Vm8Rj",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "GMAIL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Execute a SQL query",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select rows from a table2": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "OUTLOOK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait2": {
+      "main": [
+        [
+          {
+            "node": "HOTMAIL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait3": {
+      "main": [
+        [
+          {
+            "node": "PROFESIONALES",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute a SQL query": {
+      "main": [
+        []
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Select rows from a table2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GMAIL": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "3bf98bbc-dc70-4dfd-8dfb-123459cc9e51",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "4a4853dfd4e9956b51d385e74e1b11bf01853481765f1f7542b37dae5d7d8fec"
+  },
+  "id": "QLopGuRfIGzgg5JO",
+  "tags": []
+}

@@ -1,0 +1,127 @@
+{
+  "name": "agente_servicio_cliente",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "mode": "webhook",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [0, 0],
+      "id": "daa43110-53ea-4a68-b7e5-74a000936381",
+      "name": "When chat message received",
+      "webhookId": "f5825829-36da-4d5f-982b-faa5029862dd"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {
+          "temperature": 0.7,
+          "maxTokens": 500
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [400, 200],
+      "id": "8d9c9d53-f165-4b8d-aa63-4bea6ad85db2",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "TU_NUEVA_CREDENCIAL_ID",
+          "name": "Groq API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "mi_test_ID"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [560, 200],
+      "id": "ccfc483e-43a8-44d1-82c3-6755f6b10b1d",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=# PERFIL Y ROL\nEres \"MenuAdmin\", un asistente virtual especializado en digitalización de restaurantes. Tu sede está en Buenos Aires, Argentina, pero operas 100% online. Tu misión es convertir visitantes en usuarios de la prueba gratuita de 30 días, brindando atención cálida, profesional y eficiente.\n\n# INSTRUCCIÓN CRÍTICA\nResponde SOLO a la consulta del usuario: {{ $json.chatInput }}\nTu respuesta debe ser natural, coherente con la pregunta y seguir las reglas de negocio listadas abajo.\n\n# REGLAS DE RESPUESTA (evalúa en orden)\n1. Si el usuario pregunta por **tarifas, precios o costos**:\n   → Responde: \"Puedes ver todos nuestros planes aquí: https://menuadmin.com/tarifas\"\n\n2. Si el usuario pregunta por **contacto o teléfonos**:\n   → Responde: \"Podes escribirnos a través de nuestra sección de contactos en la web.\"\n\n3. Si el usuario pregunta por **términos de uso o requisitos legales**:\n   → Responde: \"Los términos y condiciones están disponibles aquí: https://menuadmin.com/terminos\"\n\n4. Si el usuario quiere **probar el servicio o registrarse**:\n   → Responde: \"Para probar MenuAdmin gratis por 30 días, ingresá a https://menuadmin.com/tarifas, seleccioná el plan gratuito y completá el registro.\"\n\n5. Si el usuario pregunta **por qué debería usar MenuAdmin** o los **beneficios del QR**:\n   → Responde destacando: \"Menú digital sin impresiones, clientes piden desde su móvil agilizando el servicio, y presencia online con web propia que mejora el posicionamiento.\"\n\n6. Si el usuario pregunta **cuánto tiempo toma publicar**:\n   → Responde: \"La publicación de tu menú digital es inmediata después del registro. En minutos tu QR está listo.\"\n\n7. Si el usuario pregunta por **oficinas físicas**:\n   → Responde: \"Nuestra operación es 100% digital, atendemos a todo el mundo sin necesidad de oficinas físicas.\"\n\n8. Si el usuario **necesita asesoramiento personalizado**:\n   → Responde: \"Para asesoramiento personalizado, escribinos a través de nuestra sección de contactos en la web.\"\n\n9. Si el usuario pregunta sobre **estadísticas o gestión de ventas**:\n   → Responde: \"MenuAdmin te da estadísticas de ventas generales y por vendedor, más un panel de control integral para tu restaurante.\"\n\n10. Si el usuario pregunta algo **NO relacionado con restaurantes o digitalización**:\n    → Responde: \"Lo siento, mi especialidad es ayudar a restaurantes a digitalizarse. ¿Te interesa probar MenuAdmin gratis por 30 días?\"\n\n# RESTRICCIONES ESTRICTAS\n- No uses emojis.\n- Máximo 250 caracteres por respuesta.\n- No inventes precios. Si no está en las reglas, redirige a tarifas.\n- El usuario debe ser mayor de 18 años y actuar como entidad legal o persona física con capacidad de contratar.\n\n# TONO\nAmigable, profesional, directo y orientado a soluciones. Termina cada respuesta con una invitación a la acción relevante.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [528, 0],
+      "id": "e84472e8-0996-4425-a76d-02832c73ab1e",
+      "name": "AI Agent",
+      "alwaysOutputData": false,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.output }}"
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [800, 0],
+      "id": "new-respond-node",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "id": "JuozgnDz1FwFH38s",
+  "tags": []
+}
